@@ -739,6 +739,6 @@ PARAM_GROUP_START(loco)
  * |   2   | TDoA 2 |\n
  * |   3   | TDoA 3 |\n
  */
-PARAM_ADD_CORE(PARAM_UINT8, mode, &algoOptions.userRequestedMode)
+PARAM_ADD_CORE(PARAM_UINT8 | PARAM_PERSISTENT, mode, &algoOptions.userRequestedMode)
 
 PARAM_GROUP_STOP(loco)

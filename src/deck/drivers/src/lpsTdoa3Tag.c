@@ -743,17 +743,17 @@ PARAM_ADD(PARAM_FLOAT, stddev, &ctx.tdoaStdDev)
    * @brief Anchor id used when transmitting packets in hybrid mode. Don't use 255 as this means broadcast and is
    * received by all nodes.
    */
-  PARAM_ADD(PARAM_UINT8, hmId, &ctx.anchorId)
+  PARAM_ADD(PARAM_UINT8 | PARAM_PERSISTENT, hmId, &ctx.anchorId)
 
   /**
    * @brief If non-zero use TDoA for position estimation in hybrid mode
    */
-  PARAM_ADD(PARAM_UINT8, hmTdoa, &ctx.isTdoaActive)
+  PARAM_ADD(PARAM_UINT8 | PARAM_PERSISTENT, hmTdoa, &ctx.isTdoaActive)
 
   /**
    * @brief If non-zero transmit TWR packets in hybrid mode
    */
-  PARAM_ADD(PARAM_UINT8, hmTwr, &ctx.isTwrActive)
+  PARAM_ADD(PARAM_UINT8 | PARAM_PERSISTENT, hmTwr, &ctx.isTwrActive)
 
   /**
    * @brief Include position information in transmitted TWR packets for other CFs to use for positioning
@@ -761,12 +761,12 @@ PARAM_ADD(PARAM_FLOAT, stddev, &ctx.tdoaStdDev)
    * 1 = use the current estimated position
    * 2 = use the estimated position that was sampled when this parameter was set to 2
    */
-  PARAM_ADD(PARAM_UINT8, hmTwrTXPos, &ctx.twrSendPosition)
+  PARAM_ADD(PARAM_UINT8 | PARAM_PERSISTENT, hmTwrTXPos, &ctx.twrSendPosition)
 
   /**
    * @brief If non-zero use data from the TWR process for position estimation in hybrid mode. Requires hmTwr to be enabled.
    */
-  PARAM_ADD(PARAM_UINT8, hmTwrEstPos, &ctx.useTwrForPositionEstimation)
+  PARAM_ADD(PARAM_UINT8 | PARAM_PERSISTENT, hmTwrEstPos, &ctx.useTwrForPositionEstimation)
 
   /**
    * @brief Max age of tof to include in transmitted packets.
