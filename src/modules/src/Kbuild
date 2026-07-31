@@ -57,3 +57,5 @@ obj-y += estimator/
 obj-y += cpx/
 obj-y += p2pDTR/
 obj-y += outlierfilter/
+obj-y += p2p_heartbeat.o
+obj-y += obstacle_avoidance.o

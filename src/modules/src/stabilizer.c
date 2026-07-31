@@ -47,6 +47,7 @@
 #include "controller.h"
 #include "power_distribution.h"
 #include "collision_avoidance.h"
+#include "obstacle_avoidance.h"
 #include "health.h"
 #include "supervisor.h"
 
@@ -341,6 +342,9 @@ static void stabilizerTask(void* param)
 
       // Let the collision avoidance module modify the setpoint, if needed
       collisionAvoidanceUpdateSetpoint(&setpoint, &sensorData, &state, stabilizerStep);
+
+      // Let the obstacle avoidance module push away from walls/furniture
+      obstacleAvoidanceUpdateSetpoint(&setpoint, &sensorData, &state);
 
       // Critical for safety, be careful if you modify this code!
       // Let the supervisor modify the setpoint to handle exceptional conditions
